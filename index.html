@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moderne Bibliothek</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a;
+  --card:#0f1419;
+  --muted:#9aa4b2;
+  --accent:#7c5cff;
+  --accent-2:#23d5ab;
+  --glass: rgba(255,255,255,0.03);
+  --glass-strong: rgba(255,255,255,0.05);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;overflow-x:hidden}
+body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  padding:28px;
+  background:
+    radial-gradient(1400px 700px at 20% 10%, rgba(124,92,255,0.12), transparent 50%),
+    radial-gradient(1000px 600px at 80% 90%, rgba(35,213,171,0.1), transparent 50%),
+    var(--bg);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  animation: bgShift 20s ease infinite;
+  position:relative;
+}
+#particles {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+.particle {
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:radial-gradient(circle, rgba(124,92,255,0.8), transparent);
+  border-radius:50%;
+  animation:particleFloat linear infinite;
+  opacity:0;
+}
+@keyframes particleFloat {
+  0% {
+    transform:translateY(100vh) translateX(0) scale(0);
+    opacity:0;
+  }
+  10% {
+    opacity:1;
+  }
+  90% {
+    opacity:1;
+  }
+  100% {
+    transform:translateY(-100px) translateX(var(--drift)) scale(1);
+    opacity:0;
+  }
+}
+@keyframes bgShift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+.container { max-width:760px; margin:0 auto; position:relative; z-index:1; }
+/* Header */
+.header {
+  display:flex; align-items:center; gap:16px; justify-content:space-between;
+  margin-bottom:28px;
+  animation: slideDown 0.6s ease;
+  transition:transform 0.3s ease;
+}
+@keyframes slideDown {
+  from { opacity:0; transform:translateY(-20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.brand {
+  display:flex; gap:14px; align-items:center;
+}
+.logo {
+  width:58px; height:58px; border-radius:12px;
+  background: linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex; align-items:center; justify-content:center; font-size:32px;
+  box-shadow: 0 12px 40px rgba(124,92,255,0.3), 0 0 80px rgba(124,92,255,0.15);
+  animation: float 3s ease-in-out infinite;
+  position:relative;
+  overflow:visible;
+}
+.logo::before {
+  content:'';
+  position:absolute;
+  inset:-2px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  filter:blur(15px);
+  opacity:0.5;
+  z-index:-1;
+}
+.logo::after {
+  content:'📚';
+  position:absolute;
+  font-size:32px;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+@keyframes float {
+  0%, 100% { transform:translateY(0px); }
+  50% { transform:translateY(-8px); }
+}
+.title { font-size:1.5rem; font-weight:700; letter-spacing:0.3px; }
+.subtitle { color:var(--muted); font-size:0.9rem; }
+/* layout */
+.controls { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+.search {
+  flex:1 1 320px;
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  padding:12px 16px; border-radius:16px; border:1px solid rgba(255,255,255,0.05);
+  color:inherit;
+  transition:all 0.3s ease;
+}
+.search:focus {
+  outline:none;
+  border-color:rgba(124,92,255,0.4);
+  box-shadow:0 0 0 3px rgba(124,92,255,0.1), 0 8px 24px rgba(124,92,255,0.15);
+  background:rgba(255,255,255,0.05);
+}
+.form {
+  background:linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  backdrop-filter:blur(30px);
+  padding:20px; border-radius:20px; 
+  box-shadow:0 8px 32px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.05);
+  margin-bottom:20px;
+  border:1px solid rgba(255,255,255,0.06);
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  from { opacity:0; transform:scale(0.95); }
+  to { opacity:1; transform:scale(1); }
+}
+/* inputs/buttons */
+input, button, select, textarea {
+  padding:12px; margin:8px 0; width:100%; box-sizing:border-box; border-radius:14px; border:none; font-size:1rem;
+  background:rgba(255,255,255,0.03); color:inherit;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:all 0.3s ease;
+}
+input:focus, textarea:focus {
+  outline:none;
+  background:rgba(255,255,255,0.05);
+  border-color:rgba(124,92,255,0.3);
+  box-shadow:0 0 0 3px rgba(124,92,255,0.1);
+}
+input::placeholder, textarea::placeholder { color:rgba(230,238,248,0.4); }
+textarea { resize:vertical; min-height:68px; }
+/* primary button */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  padding:12px 18px; color:white; border-radius:16px; font-weight:600; cursor:pointer;
+  border:none; 
+  box-shadow:0 8px 24px rgba(124,92,255,0.25), 0 0 40px rgba(124,92,255,0.1);
+  transition:all 0.3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.btn::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.btn:hover::before { opacity:1; }
+.btn:hover { 
+  transform:translateY(-2px); 
+  box-shadow:0 12px 32px rgba(124,92,255,0.35), 0 0 60px rgba(124,92,255,0.15);
+}
+.btn:active{ transform:translateY(0px) scale(0.98); }
+.ghost {
+  background:transparent; 
+  border:1px solid rgba(255,255,255,0.08); 
+  color:var(--muted);
+  box-shadow:none;
+}
+.ghost:hover {
+  background:rgba(255,255,255,0.05);
+  border-color:rgba(255,255,255,0.15);
+  color:#fff;
+}
+/* dashboard */
+.dashboard { 
+  display:grid; 
+  grid-template-columns: repeat(2,1fr); 
+  gap:14px; 
+  margin-bottom:24px;
+  animation: fadeIn 0.6s ease 0.2s both;
+  transition:transform 0.3s ease;
+}
+.dash-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  backdrop-filter:blur(20px);
+  padding:18px; border-radius:18px; text-align:center; 
+  box-shadow: 0 8px 24px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.06);
+  transition:all 0.4s ease;
+}
+.dash-card:hover {
+  transform:translateY(-4px);
+  box-shadow: 0 12px 32px rgba(2,6,23,0.8), inset 0 1px 0 rgba(255,255,255,0.12);
+  border-color:rgba(124,92,255,0.3);
+}
+.dash-card p { margin:6px 0; color:var(--muted); font-size:0.9rem; }
+.dash-card strong { display:block; font-size:1.3rem; margin-top:8px; color:#fff; font-weight:700; }
+/* book cards */
+.books-grid { 
+  display:grid; 
+  grid-template-columns: 1fr; 
+  gap:16px; 
+  margin-bottom:24px;
+}
+.book {
+  background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  backdrop-filter:blur(30px);
+  border-radius:24px; padding:20px; 
+  box-shadow: 0 12px 40px rgba(2,6,23,0.8), inset 0 1px 0 rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.06);
+  transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideUp 0.5s ease both;
+  transform-style:preserve-3d;
+}
+.book:nth-child(1) { animation-delay: 0.1s; }
+.book:nth-child(2) { animation-delay: 0.2s; }
+.book:nth-child(3) { animation-delay: 0.3s; }
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.book:hover { 
+  transform:translateY(-8px) scale(1.01); 
+  box-shadow:0 20px 50px rgba(2,6,23,0.9), 0 0 60px rgba(124,92,255,0.1);
+  border-color:rgba(255,255,255,0.12);
+}
+.book.expanded {
+  border:1px solid rgba(124,92,255,0.4);
+  box-shadow: 0 16px 48px rgba(124,92,255,0.3), 0 0 80px rgba(124,92,255,0.15), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.book-header { 
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  cursor:pointer; 
+  gap:12px;
+}
+.book-header h3 { 
+  margin:0; 
+  font-size:1.2rem; 
+  font-weight:700;
+  background:linear-gradient(135deg, #fff, rgba(255,255,255,0.7));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.favorite { 
+  color: gold; 
+  font-size:1.3rem; 
+  cursor:pointer; 
+  margin-left:8px;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,0.6));
+  transition:all 0.3s ease;
+}
+.favorite:hover {
+  transform:scale(1.2) rotate(15deg);
+  filter:drop-shadow(0 0 12px rgba(255,215,0,0.8));
+}
+.book-body { 
+  display:grid; 
+  grid-template-columns: 1fr 110px; 
+  gap:16px; 
+  align-items:start; 
+  margin-top:16px;
+}
+.book-info p { margin:6px 0; color:var(--muted); font-size:0.95rem; }
+.cover { 
+  width:100%; 
+  max-width:110px; 
+  border-radius:16px; 
+  object-fit:cover; 
+  box-shadow:0 8px 28px rgba(0,0,0,0.6), 0 0 40px rgba(124,92,255,0.15);
+  transition:all 0.4s ease;
+}
+.cover:hover {
+  transform:scale(1.05) rotate(2deg);
+  box-shadow:0 12px 36px rgba(0,0,0,0.7), 0 0 60px rgba(124,92,255,0.25);
+}
+/* Circular Progress */
+.progress-circle {
+  position:relative;
+  width:80px;
+  height:80px;
+  margin:16px auto;
+}
+.progress-circle svg {
+  transform:rotate(-90deg);
+  filter:drop-shadow(0 4px 12px rgba(124,92,255,0.4));
+}
+.progress-bg {
+  fill:none;
+  stroke:rgba(255,255,255,0.05);
+  stroke-width:6;
+}
+.progress-fill {
+  fill:none;
+  stroke:url(#gradient);
+  stroke-width:6;
+  stroke-linecap:round;
+  stroke-dasharray:220;
+  stroke-dashoffset:220;
+  transition:stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.progress-text {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  font-size:1.1rem;
+  font-weight:700;
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,0.5);
+}
+/* buttons */
+.buttons { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.buttons .btn { flex:1; font-size:0.9rem; padding:11px; border-radius:14px; }
+/* notes */
+.note-container {
+  display:flex; flex-wrap:wrap; gap:10px; max-height:140px; overflow-y:auto; margin-top:12px;
+}
+.note {
+  background: linear-gradient(135deg, rgba(124,92,255,0.1), rgba(35,213,171,0.08));
+  backdrop-filter:blur(10px);
+  color:#dfe9f7; padding:10px 14px; border-radius:14px; font-size:0.9rem; 
+  display:flex; align-items:center; gap:10px;
+  border:1px solid rgba(255,255,255,0.08);
+  transition:all 0.3s ease;
+  animation: noteAppear 0.4s ease;
+}
+@keyframes noteAppear {
+  from { opacity:0; transform:scale(0.9); }
+  to { opacity:1; transform:scale(1); }
+}
+.note:hover {
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(124,92,255,0.2);
+  border-color:rgba(124,92,255,0.3);
+}
+.delete-note { 
+  background:#ef4444; 
+  color:white; 
+  padding:6px 10px; 
+  font-size:0.8rem; 
+  border:none; 
+  border-radius:10px; 
+  cursor:pointer;
+  transition:all 0.3s ease;
+  box-shadow:0 2px 8px rgba(239,68,68,0.4);
+}
+.delete-note:hover {
+  background:#dc2626;
+  transform:scale(1.1);
+  box-shadow:0 4px 12px rgba(239,68,68,0.6);
+}
+/* small helpers */
+.hidden { display:none; }
+.meta { color:var(--muted); font-size:0.85rem; margin-top:6px; }
+.small { font-size:0.85rem; color:var(--muted); }
+/* responsive */
+@media (max-width:640px){
+  .book-body { grid-template-columns: 1fr; }
+  .dashboard { grid-template-columns: 1fr 1fr; }
+  .controls { flex-direction:column; }
+}
+/* Scrollbar */
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-track { background:rgba(255,255,255,0.02); border-radius:10px; }
+::-webkit-scrollbar-thumb { background:rgba(124,92,255,0.3); border-radius:10px; }
+::-webkit-scrollbar-thumb:hover { background:rgba(124,92,255,0.5); }
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="title">Meine Bibliothek</div>
+        <div class="subtitle">Leseverlauf, Notizen & Favoriten</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn ghost" onclick="resetLibrary()">Zurücksetzen</button>
+    </div>
+  </div>
+
+  <div class="books-grid" id="booksList"></div>
+
+  <div class="controls">
+    <input id="searchQuery" class="search" type="text" placeholder="Suche Titel, Autor, Genre oder Notizen" oninput="renderBooks()">
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="dashboard"></div>
+
+  <!-- Buch hinzufügen -->
+  <div class="form">
+    <h2 style="margin:0 0 8px 0;">Buch hinzufügen</h2>
+    <input type="text" id="bookTitle" placeholder="Buchtitel">
+    <input type="text" id="bookAuthor" placeholder="Autor">
+    <input type="text" id="bookGenre" placeholder="Genre/Kategorie">
+    <input type="number" id="bookPages" placeholder="Gesamtseitenzahl" min="1">
+    <input type="text" id="bookCover" placeholder="Cover URL (optional)">
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <button onclick="addBook()" class="btn" style="flex:1">Buch hinzufügen</button>
+      <button onclick="renderBooks()" class="btn ghost" style="flex:0 0 120px">Aktualisieren</button>
+    </div>
+  </div>
+</div>
+
+<svg style="position:absolute; width:0; height:0;">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#23d5ab;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c5cff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+let books = [];
+let expandedIndex = null;
+
+// Particle System
+function createParticles() {
+  const particlesContainer = document.getElementById('particles');
+  const particleCount = 30;
+  
+  for(let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    
+    const left = Math.random() * 100;
+    const delay = Math.random() * 15;
+    const duration = 15 + Math.random() * 10;
+    const drift = (Math.random() - 0.5) * 200;
+    const size = 2 + Math.random() * 3;
+    
+    const colors = [
+      'rgba(124,92,255,0.6)',
+      'rgba(35,213,171,0.6)',
+      'rgba(255,255,255,0.4)'
+    ];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    
+    particle.style.left = left + '%';
+    particle.style.animationDelay = delay + 's';
+    particle.style.animationDuration = duration + 's';
+    particle.style.setProperty('--drift', drift + 'px');
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.background = `radial-gradient(circle, ${color}, transparent)`;
+    
+    particlesContainer.appendChild(particle);
+  }
+}
+
+// Parallax Effect
+let scrollY = 0;
+
+function updateParallax() {
+  scrollY = window.scrollY;
+  
+  const header = document.querySelector('.header');
+  const dashboard = document.querySelector('.dashboard');
+  const books = document.querySelectorAll('.book');
+  
+  if(header) {
+    header.style.transform = `translateY(${scrollY * 0.1}px)`;
+  }
+  
+  if(dashboard) {
+    dashboard.style.transform = `translateY(${scrollY * 0.15}px)`;
+  }
+  
+  books.forEach((book, index) => {
+    const speed = 0.05 + (index * 0.02);
+    book.style.transform = `translateY(${scrollY * speed}px)`;
+  });
+}
+
+window.addEventListener('scroll', () => {
+  requestAnimationFrame(updateParallax);
+});
+
+// Daten laden
+function loadBooks(){
+  const stored = localStorage.getItem('books-v2');
+  if(stored){
+    books = JSON.parse(stored);
+  }
+}
+
+function saveBooks(){ 
+  localStorage.setItem('books-v2', JSON.stringify(books)); 
+}
+
+function resetLibrary(){
+  if(confirm('Wirklich alle Bücher und Daten löschen?')){
+    localStorage.clear();
+    books = [];
+    expandedIndex = null;
+    renderBooks();
+  }
+}
+
+function addBook(){
+  const title = document.getElementById('bookTitle').value.trim();
+  const author = document.getElementById('bookAuthor').value.trim();
+  const genre = document.getElementById('bookGenre').value.trim();
+  const totalPages = parseInt(document.getElementById('bookPages').value);
+  const cover = document.getElementById('bookCover').value.trim();
+  
+  if(!title || !author || isNaN(totalPages) || totalPages <= 0){
+    alert('Bitte Titel, Autor und gültige Seitenzahl eingeben!');
+    return;
+  }
+  
+  const book = {
+    title,
+    author,
+    genre,
+    cover,
+    totalPages,
+    currentPage: 0,
+    notes: [],
+    createdAt: Date.now(),
+    favorite: false
+  };
+  
+  books.unshift(book);
+  expandedIndex = 0;
+  saveBooks();
+  
+  document.getElementById('bookTitle').value = '';
+  document.getElementById('bookAuthor').value = '';
+  document.getElementById('bookGenre').value = '';
+  document.getElementById('bookPages').value = '';
+  document.getElementById('bookCover').value = '';
+  
+  renderBooks();
+}
+
+function toggleExpand(index){
+  if(expandedIndex === index){
+    expandedIndex = null;
+  } else {
+    expandedIndex = index;
+  }
+  renderBooks();
+}
+
+function changePage(index, delta, type){
+  const slider = document.getElementById(`${type}Slider${index}`);
+  let value = parseInt(slider.value) + delta;
+  const max = parseInt(slider.max);
+  const min = parseInt(slider.min);
+  
+  if(value > max) value = max;
+  if(value < min) value = min;
+  
+  slider.value = value;
+  document.getElementById(`${type}Display${index}`).innerText = value;
+  
+  if(type === 'progress'){
+    books[index].currentPage = value;
+  }
+}
+
+function setupSlider(index, type){
+  const slider = document.getElementById(`${type}Slider${index}`);
+  const display = document.getElementById(`${type}Display${index}`);
+  
+  slider.oninput = () => {
+    display.innerText = slider.value;
+    if(type === 'progress'){
+      books[index].currentPage = parseInt(slider.value);
+      saveBooks();
+    }
+  };
+}
+
+function addNote(index){
+  const book = books[index];
+  const noteDiv = document.createElement('div');
+  noteDiv.style.marginTop = '12px';
+  noteDiv.style.padding = '16px';
+  noteDiv.style.background = 'linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))';
+  noteDiv.style.backdropFilter = 'blur(20px)';
+  noteDiv.style.borderRadius = '16px';
+  noteDiv.style.border = '1px solid rgba(255,255,255,0.08)';
+  noteDiv.style.animation = 'fadeIn 0.3s ease';
+  
+  noteDiv.innerHTML = `
+    <p class="small">Seite: <span id="noteDisplay${index}">${book.currentPage}</span> / ${book.totalPages}</p>
+    <input type="range" id="noteSlider${index}" min="1" max="${book.totalPages}" value="${book.currentPage}" style="width:100%; margin-bottom:10px;">
+    <div style="display:flex; justify-content:center; gap:10px; margin-bottom:8px;">
+      <button class="btn ghost" onclick="changePage(${index},-1,'note')">-</button>
+      <button class="btn ghost" onclick="changePage(${index},1,'note')">+</button>
+    </div>
+    <textarea id="noteText${index}" placeholder="Deine Notiz"></textarea>
+    <input type="text" id="noteTag${index}" placeholder="Kategorie/Tag (optional)">
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <button id="saveNoteBtn${index}" class="btn" style="flex:1">Notiz speichern</button>
+      <button id="cancelNoteBtn${index}" class="btn ghost" style="flex:0 0 120px">Abbrechen</button>
+    </div>
+  `;
+  
+  const bookDiv = document.getElementById('bookDiv' + index);
+  bookDiv.appendChild(noteDiv);
+  
+  setupSlider(index, 'note');
+  
+  document.getElementById(`saveNoteBtn${index}`).onclick = () => {
+    const pageNum = parseInt(document.getElementById(`noteSlider${index}`).value);
+    const text = document.getElementById(`noteText${index}`).value.trim();
+    const tag = document.getElementById(`noteTag${index}`).value.trim();
+    
+    if(!text){
+      alert('Bitte Notiz eingeben!');
+      return;
+    }
+    
+    book.notes.push({page: pageNum, text, tag});
+    book.notes.sort((a, b) => a.page - b.page);
+    
+    if(pageNum > book.currentPage){
+      book.currentPage = pageNum;
+    }
+    
+    saveBooks();
+    renderBooks();
+  };
+  
+  document.getElementById(`cancelNoteBtn${index}`).onclick = () => {
+    noteDiv.remove();
+  };
+}
+
+function updateProgress(index){
+  const book = books[index];
+  const progressDiv = document.createElement('div');
+  progressDiv.style.marginTop = '12px';
+  progressDiv.style.padding = '16px';
+  progressDiv.style.background = 'linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))';
+  progressDiv.style.backdropFilter = 'blur(20px)';
+  progressDiv.style.borderRadius = '16px';
+  progressDiv.style.border = '1px solid rgba(255,255,255,0.08)';
+  progressDiv.style.animation = 'fadeIn 0.3s ease';
+  
+  progressDiv.innerHTML = `
+    <p class="small">Seite: <span id="progressDisplay${index}">${book.currentPage}</span> / ${book.totalPages}</p>
+    <input type="range" id="progressSlider${index}" min="0" max="${book.totalPages}" value="${book.currentPage}" style="width:100%; margin-bottom:10px;">
+    <div style="display:flex; justify-content:center; gap:10px; margin-bottom:8px;">
+      <button class="btn ghost" onclick="changePage(${index},-1,'progress')">-</button>
+      <button class="btn ghost" onclick="changePage(${index},1,'progress')">+</button>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="saveProgressAndClose(${index})" style="flex:1">Speichern</button>
+      <button class="btn ghost" onclick="closeProgress(${index})" style="flex:0 0 120px">Schließen</button>
+    </div>
+  `;
+  
+  const bookDiv = document.getElementById('bookDiv' + index);
+  bookDiv.appendChild(progressDiv);
+  
+  setupSlider(index, 'progress');
+}
+
+function saveProgressAndClose(index){
+  saveBooks();
+  renderBooks();
+}
+
+function closeProgress(index){
+  renderBooks();
+}
+
+function toggleFavorite(index){
+  books[index].favorite = !books[index].favorite;
+  saveBooks();
+  renderBooks();
+}
+
+function deleteBook(index){
+  if(confirm(`Buch "${books[index].title}" wirklich löschen?`)){
+    books.splice(index, 1);
+    if(expandedIndex === index){
+      expandedIndex = null;
+    } else if(expandedIndex > index){
+      expandedIndex--;
+    }
+    saveBooks();
+    renderBooks();
+  }
+}
+
+function deleteNote(bookIndex, noteIndex){
+  const note = books[bookIndex].notes[noteIndex];
+  if(confirm(`Notiz "S.${note.page}" wirklich löschen?`)){
+    books[bookIndex].notes.splice(noteIndex, 1);
+    saveBooks();
+    renderBooks();
+  }
+}
+
+function renderDashboard(){
+  const dash = document.getElementById('dashboard');
+  
+  if(books.length === 0){
+    dash.innerHTML = '<div class="dash-card" style="grid-column: 1/-1;"><p>Noch keine Bücher vorhanden. Füge dein erstes Buch hinzu!</p></div>';
+    return;
+  }
+  
+  const totalPages = books.reduce((sum, b) => sum + b.totalPages, 0);
+  const totalRead = books.reduce((sum, b) => sum + b.currentPage, 0);
+  const totalNotes = books.reduce((sum, b) => sum + b.notes.length, 0);
+  const avgProgress = (totalRead / totalPages * 100 || 0).toFixed(1);
+  const estimatedTime = Math.round(totalRead * 2);
+  
+  const circumference = 220;
+  const offset = circumference - (circumference * avgProgress / 100);
+  
+  dash.innerHTML = `
+    <div class="dash-card"><p>Bücher</p><strong>${books.length}</strong></div>
+    <div class="dash-card"><p>Notizen</p><strong>${totalNotes}</strong></div>
+    <div class="dash-card"><p>Geschätzte Lesezeit</p><strong>${estimatedTime} min</strong></div>
+    <div class="dash-card"><p>Gesamtfortschritt</p>
+      <div class="progress-circle" style="margin:12px auto 8px;">
+        <svg width="80" height="80">
+          <circle class="progress-bg" cx="40" cy="40" r="35"></circle>
+          <circle class="progress-fill" cx="40" cy="40" r="35" style="stroke-dashoffset:${offset}"></circle>
+        </svg>
+        <div class="progress-text">${avgProgress}%</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderBooks(){
+  renderDashboard();
+  
+  const query = document.getElementById('searchQuery').value.toLowerCase();
+  const booksList = document.getElementById('booksList');
+  booksList.innerHTML = '';
+  
+  let sortedBooks = books.map((book, idx) => ({book, idx}));
+  
+  if(expandedIndex !== null && expandedIndex >= 0 && expandedIndex < sortedBooks.length){
+    const expandedBook = sortedBooks[expandedIndex];
+    sortedBooks = sortedBooks.filter((_, i) => i !== expandedIndex);
+    sortedBooks.unshift(expandedBook);
+  }
+  
+  sortedBooks.forEach(({book, idx}) => {
+    if(query && !(
+      book.title.toLowerCase().includes(query) ||
+      book.author.toLowerCase().includes(query) ||
+      book.genre.toLowerCase().includes(query) ||
+      book.notes.some(n => n.text.toLowerCase().includes(query) || n.tag.toLowerCase().includes(query))
+    )){
+      return;
+    }
+    
+    const div = document.createElement('div');
+    div.className = 'book';
+    if(expandedIndex === idx) div.classList.add('expanded');
+    div.id = 'bookDiv' + idx;
+    
+    const progressPercent = Math.round((book.currentPage / book.totalPages) * 100) || 0;
+    const isExpanded = expandedIndex === idx;
+    const bodyHiddenClass = isExpanded ? '' : 'hidden';
+    
+    const circumference = 220;
+    const offset = circumference - (circumference * progressPercent / 100);
+    
+    div.innerHTML = `
+      <div class="book-header" onclick="toggleExpand(${idx})">
+        <h3>${book.title}</h3>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="small">${book.author}</span>
+          ${book.favorite ? '<span class="favorite">★</span>' : ''}
+        </div>
+      </div>
+      <div class="book-body ${bodyHiddenClass}">
+        <div class="book-info">
+          <p class="meta">Genre: ${book.genre || '—'}</p>
+          <p class="meta">Seite ${book.currentPage} von ${book.totalPages}</p>
+          
+          <div class="progress-circle">
+            <svg width="80" height="80">
+              <circle class="progress-bg" cx="40" cy="40" r="35"></circle>
+              <circle class="progress-fill" cx="40" cy="40" r="35" style="stroke-dashoffset:${offset}"></circle>
+            </svg>
+            <div class="progress-text">${progressPercent}%</div>
+          </div>
+          
+          <div class="buttons" style="margin-top:14px">
+            <button class="btn" onclick="event.stopPropagation(); addNote(${idx})">Notiz hinzufügen</button>
+            <button class="btn ghost" onclick="event.stopPropagation(); updateProgress(${idx})">Fortschritt</button>
+            <button class="btn ghost" onclick="event.stopPropagation(); toggleFavorite(${idx})">Favorit</button>
+            <button class="btn ghost" onclick="event.stopPropagation(); deleteBook(${idx})">Löschen</button>
+          </div>
+        </div>
+        ${book.cover ? 
+          `<img src="${book.cover}" class="cover" alt="Cover">` : 
+          `<div style="width:110px;height:150px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;border:1px solid rgba(255,255,255,0.06);">No Cover</div>`
+        }
+      </div>
+      <div class="note-container ${bodyHiddenClass}"></div>
+    `;
+    
+    const noteContainer = div.querySelector('.note-container');
+    book.notes.forEach((note, noteIndex) => {
+      const noteDiv = document.createElement('span');
+      noteDiv.className = 'note';
+      noteDiv.innerHTML = `
+        <span style="font-weight:600">${note.text}</span> 
+        <span class="small" style="opacity:0.8">(${note.tag || 'Allgemein'} • S.${note.page})</span> 
+        <button class="delete-note" onclick="event.stopPropagation(); deleteNote(${idx},${noteIndex})">✕</button>
+      `;
+      noteContainer.appendChild(noteDiv);
+    });
+    
+    booksList.appendChild(div);
+  });
+}
+
+loadBooks();
+renderBooks();
+</script>
+</body>
+</html>
